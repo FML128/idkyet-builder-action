@@ -56,7 +56,7 @@ runs:
   using: "composite"
   steps:
     - name: Build image
-      uses: docker://git.fml128.ch/fml128/idkyet-builder:2026.12.050509@sha256:4f12760b178955d708406ba7bcb130305c8ddedb0d2464ad524aa7eb3bafa164
+      uses: docker://git.fml128.ch/fml128/idkyet-builder:2026.12.051611@sha256:48caf749c9f455cdcbc3accedef82dd1011a46fb263953a0dc87a6f49e5719cf
       with:
         args: build ${{ inputs.dry_run == 'true' && '--dry-run' || '' }} ${{ inputs.only != '' && format('--only {0}', inputs.only) || '' }} ${{ inputs.arch != '' && format('--arch {0}', inputs.arch) || '' }} ${{ inputs.layer_config_file }}
       env:
