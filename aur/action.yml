@@ -12,7 +12,7 @@ runs:
   steps:
     - name: Get aur cache key
       id: cache-aur-key
-      uses: docker://git.fml128.ch/fml128/idkyet-builder:2026.12.220410@sha256:508461acccbef5fc208447b1e749f023c034a65aa2f4a714d6b743ac5f3b0b5a
+      uses: docker://git.fml128.ch/fml128/idkyet-builder:2026.12.240914@sha256:8f5ab42e7df732c4cad0f486ec2d12068b8858845821602992a5fd5af7efac34
       with:
         args: generate-aur-cache-key ${{ inputs.layer_config_file }}
     - name: Restore aur cache
@@ -27,7 +27,7 @@ runs:
           aur-${{ github.repository }}-
     - name: Build aur
       if: steps.cache-aur-key.outputs.cache-aur-key != 'empty' && steps.cache-aur-restore.outputs.cache-hit != 'true'
-      uses: docker://git.fml128.ch/fml128/idkyet-builder:2026.12.220410@sha256:508461acccbef5fc208447b1e749f023c034a65aa2f4a714d6b743ac5f3b0b5a
+      uses: docker://git.fml128.ch/fml128/idkyet-builder:2026.12.240914@sha256:8f5ab42e7df732c4cad0f486ec2d12068b8858845821602992a5fd5af7efac34
       with:
         args: build-aur-packages ${{ inputs.layer_config_file }}
     - name: Save aur cache
