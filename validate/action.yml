@@ -13,6 +13,6 @@ runs:
   using: "composite"
   steps:
     - name: Validate image
-      uses: docker://git.fml128.ch/fml128/idkyet-builder:2026.12.261830@sha256:2f07415e65ef34a66d137ab1309ee616d0b8f7562ae8ce7d69142e8672ca3f08
+      uses: docker://git.fml128.ch/fml128/idkyet-builder:2026.12.271910@sha256:3eb7f3561c39598748b3c1dc028492c42b6922a03854876ae4b9b5384d19fa62
       with:
         args: validate ${{ inputs.check_packages == 'true' && '--check-packages' || '' }} ${{ inputs.layer_config_file }}
